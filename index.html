@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pose</title>
 <meta name="description" content="Velg en pose, legg den over kameraet og ta bildet.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#17121c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
 <main id="home" hidden>
   <header class="top">
     <h1>Pose</h1>
-    <label class="btn">Legg til egen<input id="upload" type="file" accept="image/*"></label>
+    <label class="btn soft">Legg til egen<input id="upload" type="file" accept="image/*"></label>
   </header>
-  <p class="lead">Velg en pose, legg den over kameraet og ta bildet.</p>
   <p id="upload-error" class="error" role="alert" hidden>Bildet kunne ikke lagres. Prøv et JPG- eller PNG-bilde.</p>
+  <div id="daily"></div>
   <div id="filters" class="filters" role="group" aria-label="Filtrer poser"></div>
   <ul id="poses" class="poses"></ul>
   <p id="empty" class="empty" hidden>Ingen egne poser ennå. Legg til et bilde du liker, så kan du bruke det som mal.</p>
@@ -30,9 +30,11 @@
   <div class="detail">
     <div class="frame">
       <div id="d-pic" class="pic"></div>
+      <div id="d-heart"></div>
     </div>
     <div class="info">
       <h1 id="d-name"></h1>
+      <p id="d-used" class="muted"></p>
       <div id="d-tips">
         <h2>Til deg som poserer</h2>
         <ul id="d-model"></ul>
@@ -43,10 +45,61 @@
         <p>Bildet legges gjennomsiktig over kameraet. Det lagres bare på denne enheten.</p>
         <button id="d-delete" type="button" class="link">Slett posen</button>
       </div>
-      <a id="d-open" class="btn primary">Åpne kameraet</a>
+      <a id="d-open" class="btn">Åpne kameraet</a>
     </div>
   </div>
 </main>
+
+<main id="profile" hidden>
+  <header class="top"><h1>Din profil</h1></header>
+
+  <section>
+    <h2>Mest brukte poser</h2>
+    <ol id="top" class="podium"></ol>
+    <p id="top-empty" class="empty">Ta et bilde med en pose, så ser du her hvilke du bruker mest.</p>
+  </section>
+
+  <section>
+    <h2>Favoritter <span id="favs-count"></span></h2>
+    <ul id="favs" class="poses row"></ul>
+    <p id="favs-empty" class="empty">Trykk på hjertet på en pose du liker, så finner du den igjen her.</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Galleri <span id="gallery-count"></span></h2>
+      <label class="btn soft">Legg til bilde<input id="add-photo" type="file" accept="image/*"></label>
+    </div>
+    <p id="photo-error" class="error" role="alert" hidden>Bildet kunne ikke lagres. Prøv et annet bilde, eller frigjør plass på mobilen.</p>
+    <ul id="gallery" class="gallery"></ul>
+    <p id="gallery-empty" class="empty">Her kan du samle bilder du vil huske. Legg til fra mobilen, eller velg «Legg i galleriet» når du har tatt et bilde.</p>
+    <p id="gallery-note" class="muted">Galleriet ligger bare i denne nettleseren. Lagre bilder du er glad i på mobilen også.</p>
+  </section>
+</main>
+
+<main id="photo" hidden>
+  <a class="back" href="#/profil">Din profil</a>
+  <div class="detail">
+    <img id="p-img" alt="Bildet ditt">
+    <div class="info">
+      <p id="p-date" class="muted"></p>
+      <label class="field">Pose<select id="p-pose"></select></label>
+      <label class="field">Notat<textarea id="p-note" rows="3" maxlength="500" placeholder="Sted, lys, klær, hva som funket"></textarea></label>
+      <p id="p-error" class="error" role="alert" hidden>Endringen ble ikke lagret. Prøv igjen.</p>
+      <div class="actions">
+        <a id="p-again" class="btn">Bruk posen igjen</a>
+        <button id="p-save" type="button" class="btn soft">Lagre på mobilen</button>
+        <button id="p-delete" type="button" class="link">Slett bildet</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<nav id="nav" aria-label="Hovedmeny" hidden>
+  <a id="nav-home" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="2"/><rect x="13" y="4" width="7" height="5" rx="2"/><rect x="4" y="15" width="7" height="5" rx="2"/><rect x="13" y="11" width="7" height="9" rx="2"/></svg>Poser</a>
+  <a id="nav-camera" aria-label="Åpne kameraet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.500 6h1.300l1.400-2h5.600l1.400 2h1.300A2.500 2.500 0 0 1 20 8.500v8a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 16.500Z"/><circle cx="12" cy="12.300" r="3.400"/></svg></a>
+  <a id="nav-profile" href="#/profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20a7.500 7.500 0 0 1 15 0"/></svg>Profil</a>
+</nav>
 
 <main id="camera" hidden>
   <header class="cam-top">
@@ -82,10 +135,11 @@
   </div>
   <div class="after">
     <button id="retake" type="button" class="btn ghost">Ta nytt</button>
-    <button id="save" type="button" class="btn">Lagre bildet</button>
+    <button id="save" type="button" class="btn ghost">Lagre på mobilen</button>
+    <button id="keep" type="button" class="btn">Legg i galleriet</button>
   </div>
 </main>
 
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js?v=5"></script>
 </body>
 </html>

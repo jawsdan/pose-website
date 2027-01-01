@@ -2,7 +2,7 @@
   "name": "Pose", "short_name": "Pose", "lang": "nb",
   "description": "Velg en pose, legg den over kameraet og ta bildet.",
   "start_url": "./", "scope": "./", "display": "standalone",
-  "background_color": "#ffffff", "theme_color": "#ffffff",
+  "background_color": "#17121c", "theme_color": "#17121c",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

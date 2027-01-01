@@ -1,6 +1,6 @@
 // Posebiblioteket. Hver pose har to bilder i poses/, begge i 3:4 (4:3 med wide: true):
-//   <id>.jpg   dukken på svart bakgrunn (biblioteket)
-//   <id>.webp  dukken uten bakgrunn (malen over kameraet)
+//   <id>-dukke.webp  dukken uten bakgrunn (biblioteket)
+//   <id>.webp        samme dukke med hvit kant (malen over kameraet)
 // Nye poser må også inn i listen i sw.js, så de virker uten nett.
 
 export const CATEGORIES = ['Mann', 'Dame', 'Par'];
@@ -141,4 +141,4 @@ export const POSES = [
     model: ['Sitt på gulvet og støtt deg på den ene hånden.', 'Bøy knærne og la det ene beinet falle ut til siden.', 'Løft solbrillene mot kameraet og se opp.'],
     camera: 'Stå over og hold mobilen rett ned. Hold den godt fast.',
   },
-].map((p) => ({ ...p, image: `poses/${p.id}.jpg`, guide: `poses/${p.id}.webp` }));
+].map((p) => ({ ...p, image: `poses/${p.id}-dukke.webp`, guide: `poses/${p.id}.webp` }));

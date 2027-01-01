@@ -4,6 +4,9 @@ let stream = null, facing = 'environment', token = 0, timer = 0, counting = null
 let view = { x: 0, y: 0, s: 1, flip: false };
 let shot = null;
 
+/** Settes av app.js: taken() når et bilde er tatt, keep(blob) for å legge det i galleriet. */
+export const hooks = {};
+
 function applyView() {
   const r = stage.getBoundingClientRect();
   guide.style.transform = `translate(${view.x * r.width}px, ${view.y * r.height}px) scale(${view.flip ? -view.s : view.s}, ${view.s})`;
@@ -82,7 +85,10 @@ async function capture() {
   if (!active || !blob) return;
   shot = { blob, url: URL.createObjectURL(blob) };
   $('#shot-img').src = shot.url;
+  $('#keep').disabled = false;
+  $('#keep').textContent = 'Legg i galleriet';
   $('#camera').classList.add('has-shot');
+  hooks.taken?.();
 }
 
 function closeShot() {
@@ -92,16 +98,16 @@ function closeShot() {
   $('#camera').classList.remove('has-shot');
 }
 
-async function saveShot() {
-  if (!shot) return;
+/** Deler bildet til mobilens bildelager, eller laster det ned. */
+export async function savePhoto(blob) {
   const name = `pose-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.jpg`;
-  const file = new File([shot.blob], name, { type: 'image/jpeg' });
+  const file = new File([blob], name, { type: 'image/jpeg' });
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
-  if (!shot) return;
   const a = document.createElement('a');
-  a.href = shot.url; a.download = name; a.click();
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
 
 $('#shutter').onclick = () => {
@@ -130,7 +136,13 @@ $('#grid').onclick = (e) => {
 $('#opacity').oninput = (e) => { guide.style.opacity = e.target.value / 100; };
 $('#retry').onclick = startCamera;
 $('#retake').onclick = closeShot;
-$('#save').onclick = saveShot;
+$('#save').onclick = () => shot && savePhoto(shot.blob);
+$('#keep').onclick = async (e) => {
+  const b = e.currentTarget;
+  if (!shot) return;
+  b.disabled = true;
+  try { await hooks.keep(shot.blob); b.textContent = 'Lagt i galleriet'; } catch { b.disabled = false; b.textContent = 'Gikk ikke, prøv igjen'; }
+};
 
 // Dra malen med én finger, skaler med to.
 const fingers = new Map();
