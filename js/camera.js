@@ -1,5 +1,3 @@
-import { guideSVG } from './figure.js';
-
 const $ = (s) => document.querySelector(s);
 const video = $('#video'), stage = $('#stage'), guide = $('#guide'), msg = $('#cam-msg');
 let stream = null, facing = 'environment', token = 0, timer = 0, counting = null, active = false;
@@ -12,9 +10,9 @@ function applyView() {
 }
 
 export function setGuide(pose) {
-  guide.innerHTML = pose.image ? `<img src="${pose.image}" alt="">` : guideSVG(pose);
+  guide.innerHTML = `<img src="${pose.guide ?? pose.image}" alt="">`;
   const range = $('#opacity');
-  range.value = pose.image ? 45 : 85;
+  range.value = pose.guide ? 60 : 45;
   guide.style.opacity = range.value / 100;
   view = { x: 0, y: 0, s: 1, flip: false };
   applyView();

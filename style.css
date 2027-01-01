@@ -36,12 +36,6 @@ ul { list-style: none; padding: 0; }
 
 .detail { display: grid; gap: 24px; margin-top: 8px; }
 .frame { position: relative; width: 100%; max-width: 520px; }
-.d-guide { position: absolute; inset: 0; opacity: 0; transition: opacity .2s; }
-.d-guide svg { display: block; width: 100%; height: 100%; }
-.frame .pic { transition: filter .2s; }
-.show-guide .pic { filter: grayscale(1) brightness(.45); }
-.show-guide .d-guide { opacity: 1; }
-.pill { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 0 16px; border-radius: 8px; background: #fff; font-weight: 600; }
 .info h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
 .info h2 { margin: 24px 0 8px; font-size: 17px; }
 .info li { padding: 10px 0; border-top: 1px solid var(--line); }

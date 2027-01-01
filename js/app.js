@@ -1,5 +1,4 @@
 import { POSES, CATEGORIES } from './poses.js';
-import { exampleSVG, guideSVG } from './figure.js';
 import { allOwn, saveOwn, deleteOwn, fileToPose } from './store.js';
 import { setGuide, startCamera, stopCamera } from './camera.js';
 
@@ -8,10 +7,11 @@ let own = [], filter = 'Alle', screen = '';
 
 const all = () => [...own, ...POSES];
 const find = (id) => all().find((p) => p.id === id);
-const picture = (p) => (p.image ? `<img src="${p.image}" alt="Din egen pose">` : exampleSVG(p));
+const isOwn = (p) => p.category === 'Mine';
+const picture = (p) => `<img src="${p.image}" alt="Eksempel: ${p.name}">`;
 
 function renderHome() {
-  $('#filters').innerHTML = ['Alle', ...CATEGORIES, 'Mine']
+  $('#filters').innerHTML = ['Alle', ...CATEGORIES.filter((c) => POSES.some((p) => p.category === c)), 'Mine']
     .map((c) => `<button type="button" aria-pressed="${c === filter}" data-cat="${c}">${c}</button>`).join('');
   const list = all().filter((p) => filter === 'Alle' || p.category === filter);
   $('#poses').innerHTML = list
@@ -21,13 +21,9 @@ function renderHome() {
 
 function renderDetail(p) {
   $('#d-pic').innerHTML = picture(p);
-  $('#d-guide').innerHTML = p.image ? '' : guideSVG(p);
-  $('#d-pic').parentElement.classList.remove('show-guide');
-  $('#d-toggle').hidden = !!p.image;
-  $('#d-toggle').textContent = 'Vis malen';
   $('#d-name').textContent = p.name;
   $('#d-tips').hidden = !p.model;
-  $('#d-own').hidden = !p.image;
+  $('#d-own').hidden = !isOwn(p);
   $('#d-model').innerHTML = (p.model ?? []).map((t) => `<li>${t}</li>`).join('');
   $('#d-camera').textContent = p.camera ?? '';
   $('#d-open').href = `#/kamera/${p.id}`;
@@ -72,10 +68,6 @@ $('#filters').onclick = (e) => {
 $('#strip').onclick = (e) => {
   const id = e.target.closest('button')?.dataset.id;
   if (id) location.replace(`#/kamera/${id}`);
-};
-$('#d-toggle').onclick = (e) => {
-  const on = $('#d-pic').parentElement.classList.toggle('show-guide');
-  e.currentTarget.textContent = on ? 'Skjul malen' : 'Vis malen';
 };
 $('#upload').onchange = async (e) => {
   const file = e.target.files[0];

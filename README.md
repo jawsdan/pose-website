@@ -8,7 +8,7 @@ Ren HTML, CSS og JavaScript uten byggesteg.
 
 Åpne http://localhost:8000. På mobil krever kameraet en https-adresse.
 
-- `js/poses.js`: posebiblioteket (ledd, tips, bakgrunner)
-- `js/figure.js`: tegner eksempelbilde og mal fra leddene
+- `js/poses.js`: posebiblioteket (navn, kategori, tips)
+- `poses/`: bildene, `.jpg` til biblioteket og `.webp` uten bakgrunn til malen
 - `js/camera.js`: kamera, mal, selvutløser, lagring
 - `js/store.js`: egne poser, lagret bare på enheten
