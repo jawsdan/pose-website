@@ -10,6 +10,7 @@ function applyView() {
 }
 
 export function setGuide(pose) {
+  stage.classList.toggle('wide', !!pose.wide);
   guide.innerHTML = `<img src="${pose.guide ?? pose.image}" alt="">`;
   const range = $('#opacity');
   range.value = pose.guide ? 60 : 45;
@@ -68,8 +69,9 @@ function cancelCount() {
 async function capture() {
   const vw = video.videoWidth, vh = video.videoHeight;
   if (!stream || !vw) return;
-  // Samme 3:4-utsnitt som vises på skjermen. Malen blir ikke med.
-  const w = Math.min(vw, vh * 0.75), h = w / 0.75;
+  // Samme utsnitt som vises på skjermen. Malen blir ikke med.
+  const ratio = stage.classList.contains('wide') ? 4 / 3 : 3 / 4;
+  const w = Math.min(vw, vh * ratio), h = w / ratio;
   const c = document.createElement('canvas');
   c.width = Math.round(w); c.height = Math.round(h);
   const g = c.getContext('2d');

@@ -8,7 +8,7 @@ let own = [], filter = 'Alle', screen = '';
 const all = () => [...own, ...POSES];
 const find = (id) => all().find((p) => p.id === id);
 const isOwn = (p) => p.category === 'Mine';
-const picture = (p) => `<img loading="lazy" src="${p.image}" alt="Eksempel: ${p.name}">`;
+const picture = (p) => `<img${p.wide ? ' class="wide"' : ''} loading="lazy" src="${p.image}" alt="Eksempel: ${p.name}">`;
 
 function renderHome() {
   $('#filters').innerHTML = ['Alle', ...CATEGORIES.filter((c) => POSES.some((p) => p.category === c)), 'Mine']
@@ -21,6 +21,7 @@ function renderHome() {
 
 function renderDetail(p) {
   $('#d-pic').innerHTML = picture(p);
+  $('#d-pic').classList.toggle('wide', !!p.wide);
   $('#d-name').textContent = p.name;
   $('#d-tips').hidden = !p.model;
   $('#d-own').hidden = !isOwn(p);

@@ -1,10 +1,11 @@
 // Nett først, hurtiglager når man er uten dekning.
-const CACHE = 'pose-v3';
+const CACHE = 'pose-v4';
 const FILES = ['./', 'style.css', 'manifest.webmanifest', 'fonts/familjen-grotesk.woff2', 'icons/icon-192.png',
   'js/app.js', 'js/poses.js', 'js/store.js', 'js/camera.js',
   ...[
-    'paris', 'vifte', 'kors', 'kyss', 'trapp', 'park', 'tennis', 'kant', 'omfavn', 'kopp',
-    'bro', 'benk', 'speil', 'caps', 'tett', 'skulder', 'fang', 'sitt', 'ettben', 'ovenfra',
+    'paris', 'vifte', 'nakke', 'kafe', 'kors', 'kyss', 'trapp', 'hold', 'bord', 'park',
+    'tennis', 'kant', 'omfavn', 'capskyss', 'hvile', 'kopp', 'bro', 'benk', 'speil', 'handihand',
+    'caps', 'tett', 'skulder', 'fang', 'sitt', 'ettben', 'ovenfra',
   ].flatMap((p) => [`poses/${p}.jpg`, `poses/${p}.webp`])];
 self.addEventListener('install', (e) => {
   self.skipWaiting();

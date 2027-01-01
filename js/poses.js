@@ -1,4 +1,4 @@
-// Posebiblioteket. Hver pose har to bilder i poses/, begge i 3:4:
+// Posebiblioteket. Hver pose har to bilder i poses/, begge i 3:4 (4:3 med wide: true):
 //   <id>.jpg   dukken på svart bakgrunn (biblioteket)
 //   <id>.webp  dukken uten bakgrunn (malen over kameraet)
 // Nye poser må også inn i listen i sw.js, så de virker uten nett.
@@ -17,6 +17,16 @@ export const POSES = [
     camera: 'Hold mobilen i hoftehøyde, så beina virker lengre. Ingen vifte? Bruk en hatt eller en bok.',
   },
   {
+    id: 'nakke', name: 'Nært kyss', category: 'Par',
+    model: ['Den ene lener seg inn fra siden og holder en hånd bak sin egen nakke.', 'Den andre lener hodet bakover og løfter haken.', 'Lukk øynene og stopp rett før dere møtes.'],
+    camera: 'Gå tett på, og la skuldrene bli kuttet i kanten av bildet.',
+  },
+  {
+    id: 'kafe', name: 'På kafé', category: 'Dame',
+    model: ['Sitt på skrå ved bordet med beina i kors.', 'Sett albuen på bordet og hvil kinnet lett i hånden.', 'Legg den andre armen foran deg på bordet.'],
+    camera: 'Sitt rett overfor, med mobilen på høyde med ansiktet. Få med koppen.',
+  },
+  {
     id: 'kors', name: 'Armene i kors', category: 'Mann',
     model: ['Hold armene løst i kors, og la den ene hånden hvile synlig på overarmen.', 'Snu hodet til siden og se ut av bildet.', 'Stå stødig med beina litt fra hverandre, og senk skuldrene.'],
     camera: 'Hold mobilen i brysthøyde, og ta med fra lårene og opp.',
@@ -30,6 +40,16 @@ export const POSES = [
     id: 'trapp', name: 'I trappen', category: 'Dame',
     model: ['Sitt på et trappetrinn med beina samlet ned mot siden.', 'Sett albuen på kneet og hvil kinnet lett i hånden.', 'La den andre armen ligge avslappet over låret.'],
     camera: 'Stå noen trinn ned og litt på skrå. Hold mobilen på høyde med knærne.',
+  },
+  {
+    id: 'hold', name: 'Hold rundt', category: 'Par',
+    model: ['Den bakerste legger begge armene rundt den andre.', 'Den forreste legger armene i kors og lener hodet bakover mot skulderen.', 'Stå helt inntil hverandre, og se samme vei.'],
+    camera: 'Hold mobilen i hoftehøyde, og få med føttene.',
+  },
+  {
+    id: 'bord', name: 'Ved kafébordet', category: 'Dame',
+    model: ['Len den ene underarmen på bordet, og la hånden henge løst.', 'Legg den andre hånden på toppen av hodet, med albuen ut til siden.', 'Kryss beina og strekk dem ut på skrå.'],
+    camera: 'Gå litt bakover, så både bordet og føttene kommer med.',
   },
   {
     id: 'park', name: 'På parkbenken', category: 'Dame',
@@ -52,6 +72,16 @@ export const POSES = [
     camera: 'Hold mobilen i brysthøyde, og ta med fra livet og opp.',
   },
   {
+    id: 'capskyss', name: 'Kyss på kinnet', category: 'Par',
+    model: ['Sitt tett, og legg armen løst rundt skuldrene til den andre.', 'Den ene kysser kinnet, og den andre løfter haken litt.', 'Snu capsen bak frem, så skyggen ikke er i veien.'],
+    camera: 'Ta med fra livet og opp, med mobilen i brysthøyde.',
+  },
+  {
+    id: 'hvile', name: 'Hvil på hendene', category: 'Dame', wide: true,
+    model: ['Len deg over et bord, eller ligg på magen.', 'Legg hendene oppå hverandre, og hvil kinnet lett på dem.', 'Senk skuldrene, og la albuene peke ut til hver sin side.'],
+    camera: 'Hold mobilen på høyde med bordplaten. Snu gjerne mobilen på siden.',
+  },
+  {
     id: 'kopp', name: 'Plukk opp koppen', category: 'Dame',
     model: ['Sett koppen på bakken rett ved føttene.', 'Bøy deg fra hoften med nesten strake bein, og strekk den ene armen ned.', 'Hold vesken i den andre hånden.'],
     camera: 'Hold mobilen i knehøyde. Hodet og ryggen skal kuttes i toppen av bildet.',
@@ -70,6 +100,11 @@ export const POSES = [
     id: 'speil', name: 'Speilselfie', category: 'Par',
     model: ['Den ene holder mobilen foran ansiktet, og den andre kysser på hodet.', 'Ha den ene hånden i lommen og den andre rundt midjen.', 'Kryss det ene beinet foran det andre.'],
     camera: 'La en tredje person ta bildet rett forfra, så malen passer.',
+  },
+  {
+    id: 'handihand', name: 'Hånd i hånd', category: 'Par',
+    model: ['Stå tett, med ryggen mot kameraet.', 'Snu hodene mot hverandre og kyss.', 'Hold hverandre i hånden mellom dere, med løse armer.'],
+    camera: 'Stå bak dem med mobilen i brysthøyde, og ta med fra knærne og opp.',
   },
   {
     id: 'caps', name: 'Drømmeren', category: 'Dame',
