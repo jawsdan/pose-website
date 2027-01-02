@@ -1,9 +1,9 @@
-import { POSES, CATEGORIES } from './poses.js?v=5';
+import { POSES, CATEGORIES } from './poses.js?v=6';
 import {
   ownStore, galleryStore, fileToPose, fileToPhoto, favorites, isFavorite, toggleFavorite,
   useCounts, countUse, forgetPose, lastPose, setLastPose,
-} from './store.js?v=5';
-import { setGuide, startCamera, stopCamera, hooks, savePhoto } from './camera.js?v=5';
+} from './store.js?v=6';
+import { setGuide, startCamera, stopCamera, hooks, savePhoto } from './camera.js?v=6';
 
 const $ = (s) => document.querySelector(s);
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.3 12.7a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 7 0l.7.8.7-.8a4.9 4.9 0 0 1 7 0 4.9 4.9 0 0 1 0 7Z"/></svg>';
@@ -17,7 +17,7 @@ const all = () => [...own, ...POSES];
 const find = (id) => all().find((p) => p.id === id);
 const isOwn = (p) => p.category === 'Mine';
 const tone = (p) => `tone-${p.category.toLowerCase()}`;
-const picture = (p) => `<img${p.wide ? ' class="wide"' : ''} loading="lazy" src="${p.image}" alt="">`;
+const picture = (p) => `<img${p.wide ? ' class="wide"' : p.scene ? ' class="scene"' : ''} loading="lazy" src="${p.image}" alt="">`;
 const heart = (p) => `<button type="button" class="heart" data-fav="${p.id}" aria-pressed="${isFavorite(p.id)}" aria-label="Favoritt: ${p.name}">${HEART}</button>`;
 const card = (p) => `<li><a href="#/pose/${p.id}"><span class="pic ${tone(p)}">${picture(p)}</span><span class="name">${p.name}</span></a>${heart(p)}</li>`;
 const photoUrl = (g) => {
@@ -40,7 +40,7 @@ function renderHome() {
   const p = find(DAILY[day % DAILY.length]);
   $('#daily').hidden = filter !== 'Alle';
   $('#daily').className = `daily ${tone(p)}`;
-  $('#daily').innerHTML = `<a href="#/pose/${p.id}"><span class="daily-text"><span>Dagens pose</span><strong>${p.name}</strong><em>Prøv den</em></span><img src="${p.image}" alt=""></a>`;
+  $('#daily').innerHTML = `<a href="#/pose/${p.id}"><span class="daily-text"><span>Dagens pose</span><strong>${p.name}</strong><em>Prøv den</em></span><img${p.scene ? ' class="scene"' : ''} src="${p.image}" alt=""></a>`;
 }
 
 function renderDetail(p) {

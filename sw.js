@@ -1,14 +1,16 @@
 // Nett først, hurtiglager når man er uten dekning.
 // Ved endringer: øk V her og ?v= i index.html og js/app.js, så gammel og ny kode aldri blandes.
-const V = 5;
+const V = 6;
 const CACHE = `pose-v${V}`;
+// Posene som har scene: true i js/poses.js
+const SCENES = ['kors', 'trapp', 'kant', 'park', 'benk', 'caps', 'vifte', 'bro', 'ettben'];
 const FILES = ['./', `style.css?v=${V}`, 'manifest.webmanifest', 'fonts/familjen-grotesk.woff2', 'icons/icon-192.png',
   ...['app', 'poses', 'store', 'camera'].map((f) => `js/${f}.js?v=${V}`),
   ...[
     'paris', 'vifte', 'nakke', 'kafe', 'kors', 'kyss', 'trapp', 'hold', 'bord', 'park',
     'tennis', 'kant', 'omfavn', 'capskyss', 'hvile', 'kopp', 'bro', 'benk', 'speil', 'handihand',
     'caps', 'tett', 'skulder', 'fang', 'sitt', 'ettben', 'ovenfra',
-  ].flatMap((p) => [`poses/${p}-dukke.webp`, `poses/${p}.webp`])];
+  ].flatMap((p) => [`poses/${p}-${SCENES.includes(p) ? 'scene' : 'dukke'}.webp`, `poses/${p}.webp`])];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'no-cache' })))));

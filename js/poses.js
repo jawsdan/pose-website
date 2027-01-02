@@ -1,5 +1,6 @@
 // Posebiblioteket. Hver pose har to bilder i poses/, begge i 3:4 (4:3 med wide: true):
 //   <id>-dukke.webp  dukken uten bakgrunn (biblioteket)
+//   <id>-scene.webp  dukken med dempet bakgrunn (biblioteket, for poser med scene: true)
 //   <id>.webp        samme dukke med hvit kant (malen over kameraet)
 // Nye poser må også inn i listen i sw.js, så de virker uten nett.
 
@@ -12,7 +13,7 @@ export const POSES = [
     camera: 'Stå litt lavt og ta med fra lårene og opp.',
   },
   {
-    id: 'vifte', name: 'Med vifte', category: 'Dame',
+    id: 'vifte', name: 'Med vifte', category: 'Dame', scene: true,
     model: ['Len hoften lett mot et rekkverk eller en lav mur, og støtt den ene hånden på kanten.', 'Hold viften ved kinnet, så den dekker litt av ansiktet.', 'Kryss det ene kneet foran det andre.'],
     camera: 'Hold mobilen i hoftehøyde, så beina virker lengre. Ingen vifte? Bruk en hatt eller en bok.',
   },
@@ -27,7 +28,7 @@ export const POSES = [
     camera: 'Sitt rett overfor, med mobilen på høyde med ansiktet. Få med koppen.',
   },
   {
-    id: 'kors', name: 'Armene i kors', category: 'Mann',
+    id: 'kors', name: 'Armene i kors', category: 'Mann', scene: true,
     model: ['Hold armene løst i kors, og la den ene hånden hvile synlig på overarmen.', 'Snu hodet til siden og se ut av bildet.', 'Stå stødig med beina litt fra hverandre, og senk skuldrene.'],
     camera: 'Hold mobilen i brysthøyde, og ta med fra lårene og opp.',
   },
@@ -37,7 +38,7 @@ export const POSES = [
     camera: 'Ta bildet rett fra siden, så begge profilene synes. Få med føttene.',
   },
   {
-    id: 'trapp', name: 'I trappen', category: 'Dame',
+    id: 'trapp', name: 'I trappen', category: 'Dame', scene: true,
     model: ['Sitt på et trappetrinn med beina samlet ned mot siden.', 'Sett albuen på kneet og hvil kinnet lett i hånden.', 'La den andre armen ligge avslappet over låret.'],
     camera: 'Stå noen trinn ned og litt på skrå. Hold mobilen på høyde med knærne.',
   },
@@ -52,7 +53,7 @@ export const POSES = [
     camera: 'Gå litt bakover, så både bordet og føttene kommer med.',
   },
   {
-    id: 'park', name: 'På parkbenken', category: 'Dame',
+    id: 'park', name: 'På parkbenken', category: 'Dame', scene: true,
     model: ['Sitt litt på skrå på benken, og kryss beina.', 'Legg den ene armen over ryggen på benken.', 'Ta en slurk av koppen og se til siden.'],
     camera: 'Gå ned på høyde med benken, og få med skoene.',
   },
@@ -62,7 +63,7 @@ export const POSES = [
     camera: 'Få med hele kroppen og litt luft rundt. Ta bildet i brysthøyde.',
   },
   {
-    id: 'kant', name: 'På kanten', category: 'Dame',
+    id: 'kant', name: 'På kanten', category: 'Dame', scene: true,
     model: ['Sitt på en lav kant eller et trinn, og len skulderen mot veggen.', 'Trekk opp det ene kneet og fold hendene rundt ankelen.', 'Strekk det andre beinet frem, og se til siden.'],
     camera: 'Sett deg på huk, så mobilen er på høyde med knærne.',
   },
@@ -87,12 +88,12 @@ export const POSES = [
     camera: 'Hold mobilen i knehøyde. Hodet og ryggen skal kuttes i toppen av bildet.',
   },
   {
-    id: 'bro', name: 'Kysset ved rekkverket', category: 'Par',
+    id: 'bro', name: 'Kysset ved rekkverket', category: 'Par', scene: true,
     model: ['Den ene lener seg bakover mot et solid rekkverk eller en stolpe, med beina strakt frem.', 'Den andre lener seg inntil og legger armene rundt nakken.', 'Løft den ene foten bak, og stå på tå med den andre.'],
     camera: 'Ta bildet rett fra siden. Sjekk at rekkverket er trygt å lene seg på.',
   },
   {
-    id: 'benk', name: 'Tilbakelent', category: 'Dame',
+    id: 'benk', name: 'Tilbakelent', category: 'Dame', scene: true,
     model: ['Sitt på en lav mur eller benk, og støtt deg på den ene hånden bak deg.', 'Kryss beina og strekk dem ut på skrå mot kameraet.', 'Rett ryggen, og sett vesken ved siden av deg.'],
     camera: 'Hold mobilen i brysthøyde, og få med skoene nederst.',
   },
@@ -107,7 +108,7 @@ export const POSES = [
     camera: 'Stå bak dem med mobilen i brysthøyde, og ta med fra knærne og opp.',
   },
   {
-    id: 'caps', name: 'Drømmeren', category: 'Dame',
+    id: 'caps', name: 'Drømmeren', category: 'Dame', scene: true,
     model: ['Sitt på en lav mur med den ene foten ned mot bakken.', 'Sett den andre foten opp på kanten, med albuen på kneet.', 'Hvil kinnet i hånden og se langt til siden.'],
     camera: 'Stå rett foran, et stykke unna, så utsikten også får plass.',
   },
@@ -132,7 +133,7 @@ export const POSES = [
     camera: 'Gå ned på kne, så mobilen er på høyde med ansiktet.',
   },
   {
-    id: 'ettben', name: 'På ett bein', category: 'Par',
+    id: 'ettben', name: 'På ett bein', category: 'Par', scene: true,
     model: ['Stå tett, og bruk armen rundt skulderen som støtte.', 'Bøy det ytterste beinet og la føttene møtes på midten.', 'Strekk den frie armen ut for balansen.'],
     camera: 'Stå rett foran i hoftehøyde, og ta flere bilder på rad.',
   },
@@ -141,4 +142,4 @@ export const POSES = [
     model: ['Sitt på gulvet og støtt deg på den ene hånden.', 'Bøy knærne og la det ene beinet falle ut til siden.', 'Løft solbrillene mot kameraet og se opp.'],
     camera: 'Stå over og hold mobilen rett ned. Hold den godt fast.',
   },
-].map((p) => ({ ...p, image: `poses/${p.id}-dukke.webp`, guide: `poses/${p.id}.webp` }));
+].map((p) => ({ ...p, image: `poses/${p.id}-${p.scene ? 'scene' : 'dukke'}.webp`, guide: `poses/${p.id}.webp` }));

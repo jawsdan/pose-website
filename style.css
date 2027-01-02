@@ -42,6 +42,12 @@ ul, ol { list-style: none; padding: 0; }
 .daily a:active em { transform: scale(.94); }
 .daily img { height: 100%; aspect-ratio: 3/4; object-fit: contain; filter: drop-shadow(0 10px 18px #0006); }
 
+/* Bilder med bakgrunn tones ut i fargen på kortet */
+.daily img.scene { object-fit: cover; filter: none; -webkit-mask: linear-gradient(90deg, #0000, #000 32%); mask: linear-gradient(90deg, #0000, #000 32%); }
+.podium img.scene { object-fit: cover; object-position: 50% 4%; }
+.podium li:first-child img.scene { -webkit-mask: linear-gradient(90deg, #0000, #000 32%); mask: linear-gradient(90deg, #0000, #000 32%); }
+.pic img.scene { filter: none; }
+
 .filters { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(var(--gap) * -1) 20px; padding: 4px var(--gap); scrollbar-width: none; }
 .filters button { flex: none; min-height: 44px; padding: 0 17px; border-radius: 22px; background: var(--raised); font-weight: 550; transition: transform .25s var(--spring), background .2s, color .2s; }
 .filters button:active { transform: scale(.94); }
